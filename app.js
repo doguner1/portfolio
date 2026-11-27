@@ -5,7 +5,7 @@
     tr: {
       pageTitle: "Doğukan Güner — Bilgisayar Mühendisi & Yazılım Geliştirici",
       metaDescription:
-        "Doğukan Güner — Yerel iOS (SwiftUI), Full-Stack Web, Cloudflare AI Gateway ve OT/IT telemetri sistemleri geliştiren Bilgisayar Mühendisi portföyü.",
+        "Doğukan Güner — Yerel iOS (SwiftUI), Full-Stack Web, AI Ağ Geçitleri ve endüstriyel telemetri sistemleri geliştiren Bilgisayar Mühendisi portföyü.",
       aria: {
         langSwitch: "Dil seçimi",
         menuToggle: "Navigasyon menüsünü aç veya kapat",
@@ -13,6 +13,8 @@
         mobileNav: "Mobil menü",
         avatar: "Doğukan Güner profil fotoğrafı",
         projectFilter: "Proje kategori filtreleri",
+        heroStats: "Özet metrikler",
+        processBand: "Mühendislik süreci",
       },
       nav: {
         about: "Hakkımda",
@@ -24,13 +26,16 @@
       hero: {
         badge: "Bilgisayar Mühendisi • Yazılım Geliştirici",
         headline:
-          "Yerel iOS uygulamaları, bulut yapay zeka ağ geçitleri ve veri merkezi telemetri sistemleri geliştiren mühendis.",
+          "Yerel iOS uygulamaları, yapay zeka ağ geçitleri ve yüksek ölçekli web sistemleri geliştiren mühendis.",
         bio:
           "İnönü Üniversitesi Bilgisayar Mühendisliği mezunuyum. Web teknolojileri, veri görselleştirme panelleri, SwiftUI tabanlı yerel iOS uygulamaları ve kurumsal OT/IT altyapı sistemleri geliştiriyorum. Mühendislik disiplinini modern yazılım araçlarıyla birleştirerek temiz, sürdürülebilir ve üretime hazır çözümler üretmeye odaklanıyorum.",
+        statProjects: "Öne Çıkan Proje",
+        statIos: "Yerel iOS Uygulaması",
+        statGpa: "Lisans GNO / 4.00",
         metaLocationLabel: "Konum",
         metaLocationValue: "Ankara, Türkiye",
         metaEduLabel: "Eğitim",
-        metaEduValue: "Bilgisayar Müh. • 3.15 / 4.00",
+        metaEduValue: "Bilgisayar Müh. • 240 AKTS",
         metaFocusLabel: "Odak",
         metaFocusValue: "iOS • Web • AI (Vibe Coding, LLM Ağ Geçitleri, AI Ajanları, Vision OCR)",
         ctaProjects: "Projeleri İncele",
@@ -39,7 +44,7 @@
         cardLoc: "Ankara, TR",
       },
       projects: {
-        eyebrow: "Seçili Çalışmalar",
+        eyebrow: "SEÇİLİ ÇALIŞMALAR",
         title: "Öne Çıkan Projeler",
         subtitle:
           "Üretime alınmış iOS uygulamaları, bulut tabanlı yapay zeka ağ geçitleri ve gerçek protokollerle çalışan endüstriyel sistemler.",
@@ -51,7 +56,7 @@
         webIndustrial: "Endüstriyel & Web",
       },
       experience: {
-        eyebrow: "Kariyer Geçmişi",
+        eyebrow: "KARİYER & SÜREÇ",
         title: "Deneyim ve Eğitim",
         subtitle:
           "Kurumsal ERP yazılımlarından saha OT/IT altyapılarına ve modern ürün geliştirmeye uzanan mühendislik yolculuğu.",
@@ -61,14 +66,34 @@
         highlightsBody:
           "Sadece arayüz kodlamayla sınırlı kalmayıp fiziksel ağ katmanından (Fiber, SNMP, Modbus) bulut API'lerine (Cloudflare Workers, PostgreSQL, Supabase) ve yerel mobil deneyimlere (SwiftUI, Vision OCR) kadar tüm yığını bütünsel olarak ele alıyorum.",
       },
+      processData: [
+        {
+          step: "1",
+          icon: "arch",
+          title: "Mimari ve Veri Modelleme",
+          desc: "Modüler katmanlar, tip güvenli veri sözleşmeleri ve ölçeklenebilir sistem şemaları.",
+        },
+        {
+          step: "2",
+          icon: "code",
+          title: "AI ve Hızlı Ürün Geliştirme",
+          desc: "SwiftUI, TypeScript ve çoklu LLM ağ geçitleriyle temiz, üretime hazır kodlama.",
+        },
+        {
+          step: "3",
+          icon: "pulse",
+          title: "Dağıtım ve Canlı İzleme",
+          desc: "Gerçek zamanlı senkronizasyon, Edge güvenliği ve kesintisiz telemetri takibi.",
+        },
+      ],
       skills: {
-        eyebrow: "Teknoloji Yığını",
+        eyebrow: "TEKNOLOJİ YIĞINI",
         title: "Teknik Yetkinlikler",
         subtitle:
           "Aktif projelerde ve kurumsal sistemlerde doğrudan uygulanan araçlar, protokoller ve mimariler.",
       },
       contact: {
-        eyebrow: "Bağlantı Kur",
+        eyebrow: "BAĞLANTI KUR",
         title: "Birlikte Çalışalım",
         desc:
           "Yazılım mühendisliği pozisyonları, iOS / Full-Stack ürün geliştirme süreçleri veya teknik iş birlikleri için bana doğrudan ulaşabilirsiniz.",
@@ -86,6 +111,7 @@
           category: "ios",
           categoryLabel: "Mobil (iOS)",
           status: "Açık Kaynak",
+          featured: true,
           isLive: false,
           title: "BillSplitr — Akıllı Grup Harcama ve Fiş Tarama",
           description:
@@ -100,9 +126,28 @@
           scopeLabel: "Açık Kaynak iOS",
         },
         {
+          category: "cloud-ai",
+          categoryLabel: "Bulut & Yapay Zeka",
+          status: "Sunucusuz Mimari",
+          featured: true,
+          isLive: true,
+          title: "Cloudflare AI Hub — Çoklu Sağlayıcılı AI Ağ Geçidi",
+          description:
+            "Birden fazla LLM sağlayıcısını OpenAI uyumlu tek uç noktada birleştiren, güvenlik katmanlı kişisel AI ağ geçidi.",
+          highlights: [
+            "Groq, Gemini, NVIDIA, OpenRouter ve Workers AI arasında görsel ve uzun bağlam kapasitesine göre otomatik yönlendirme",
+            "Yetkisiz istekleri sahte 404 ile engelleyen Ghost Shield koruması ve Map-Reduce uzun metin analiz motoru",
+          ],
+          tech: ["Cloudflare Workers", "TypeScript", "Workers AI", "OpenAI API", "Wrangler"],
+          linkUrl: null,
+          linkLabel: null,
+          scopeLabel: "Edge Yapay Zeka Ağ Geçidi",
+        },
+        {
           category: "ios",
           categoryLabel: "Mobil (iOS)",
           status: "Aktif Ürün • 2026",
+          featured: false,
           isLive: true,
           title: "HomeHUB — Akıllı Ev ve Ortak Yaşam Yönetimi",
           description:
@@ -120,6 +165,7 @@
           category: "ios",
           categoryLabel: "Mobil (iOS)",
           status: "iOS Uygulaması",
+          featured: false,
           isLive: false,
           title: "TwoHomes — Modüler Aile Koordinasyon Platformu",
           description:
@@ -137,6 +183,7 @@
           category: "ios",
           categoryLabel: "Mobil (iOS)",
           status: "Birim Testli",
+          featured: false,
           isLive: false,
           title: "FocusOrFck — Oyunlaştırılmış Odaklanma ve Rutin Motoru",
           description:
@@ -151,26 +198,10 @@
           scopeLabel: "Yerel iOS Projesi",
         },
         {
-          category: "cloud-ai",
-          categoryLabel: "Bulut & Yapay Zeka",
-          status: "Sunucusuz Mimari",
-          isLive: true,
-          title: "Cloudflare AI Hub — Çoklu Sağlayıcılı AI Ağ Geçidi",
-          description:
-            "Birden fazla LLM sağlayıcısını OpenAI uyumlu tek uç noktada birleştiren, güvenlik katmanlı kişisel AI ağ geçidi.",
-          highlights: [
-            "Groq, Gemini, NVIDIA, OpenRouter ve Workers AI arasında görsel ve uzun bağlam kapasitesine göre otomatik yönlendirme",
-            "Yetkisiz istekleri sahte 404 ile engelleyen Ghost Shield koruması ve Map-Reduce uzun metin analiz motoru",
-          ],
-          tech: ["Cloudflare Workers", "TypeScript", "Workers AI", "OpenAI API", "Wrangler"],
-          linkUrl: null,
-          linkLabel: null,
-          scopeLabel: "Edge Yapay Zeka Ağ Geçidi",
-        },
-        {
           category: "web-industrial",
           categoryLabel: "Endüstriyel & Web",
           status: "Monorepo",
+          featured: false,
           isLive: false,
           title: "Digital Twin Lab — Veri Merkezi Altyapı Simülatörü",
           description:
@@ -188,6 +219,7 @@
           category: "web-industrial",
           categoryLabel: "Endüstriyel & Web",
           status: "Üretim Sistemi • 2026",
+          featured: false,
           isLive: true,
           title: "B2B Barkod ve Aydınlı Destekli Koli Etiket Otomasyonu",
           description:
@@ -205,6 +237,7 @@
           category: "web-industrial",
           categoryLabel: "Endüstriyel & Web",
           status: "Canlıda",
+          featured: false,
           isLive: true,
           title: "GunerAV — Canlı Ticari Web Platformu",
           description:
@@ -289,6 +322,7 @@
           items: [
             "Cloudflare Workers",
             "Çoklu LLM Ağ Geçitleri",
+            "Vibe Coding ve AI Ajanları",
             "PostgreSQL",
             "İlişkisel SQL",
             "Python",
@@ -316,7 +350,7 @@
     en: {
       pageTitle: "Doğukan Güner — Computer Engineer & Software Developer",
       metaDescription:
-        "Doğukan Güner — Computer Engineer portfolio featuring Native iOS (SwiftUI) apps, Full-Stack Web platforms, Cloudflare AI Gateways, and OT/IT telemetry systems.",
+        "Doğukan Güner — Computer Engineer portfolio featuring Native iOS (SwiftUI) apps, Full-Stack Web platforms, AI Gateways, and industrial telemetry systems.",
       aria: {
         langSwitch: "Language selector",
         menuToggle: "Toggle navigation menu",
@@ -324,6 +358,8 @@
         mobileNav: "Mobile navigation",
         avatar: "Doğukan Güner profile portrait",
         projectFilter: "Project category filters",
+        heroStats: "Summary metrics",
+        processBand: "Engineering workflow",
       },
       nav: {
         about: "About",
@@ -335,13 +371,16 @@
       hero: {
         badge: "Computer Engineer • Software Developer",
         headline:
-          "Engineering native iOS applications, cloud AI gateways, and data center telemetry systems.",
+          "Engineering native iOS applications, AI gateways, and production-grade web systems.",
         bio:
           "Computer Engineering graduate from Inonu University with hands-on experience across web technologies, data visualization dashboards, SwiftUI native iOS apps, and enterprise OT/IT infrastructure. Focused on combining solid engineering fundamentals with modern tooling to ship clean, maintainable, production-ready software.",
+        statProjects: "Featured Projects",
+        statIos: "Native iOS Apps",
+        statGpa: "B.Sc. GPA / 4.00",
         metaLocationLabel: "Location",
         metaLocationValue: "Ankara, Turkey",
         metaEduLabel: "Education",
-        metaEduValue: "B.Sc. Comp. Eng. • 3.15 / 4.00",
+        metaEduValue: "B.Sc. Comp. Eng. • 240 ECTS",
         metaFocusLabel: "Focus",
         metaFocusValue: "iOS • Web • AI (Vibe Coding, LLM Gateways, AI Agents, Vision OCR)",
         ctaProjects: "Explore Projects",
@@ -350,7 +389,7 @@
         cardLoc: "Ankara, TR",
       },
       projects: {
-        eyebrow: "Selected Work",
+        eyebrow: "SELECTED WORK",
         title: "Featured Projects",
         subtitle:
           "Production iOS applications, serverless multi-provider AI gateways, and real-protocol industrial monitoring systems.",
@@ -362,7 +401,7 @@
         webIndustrial: "Industrial & Web",
       },
       experience: {
-        eyebrow: "Background",
+        eyebrow: "BACKGROUND & WORKFLOW",
         title: "Experience & Education",
         subtitle:
           "An engineering trajectory spanning enterprise ERP software, field OT/IT infrastructure, and modern product development.",
@@ -372,14 +411,34 @@
         highlightsBody:
           "Beyond building user interfaces, I work comfortably across the entire stack—from physical network layers (Fiber, SNMP, Modbus) to cloud APIs (Cloudflare Workers, PostgreSQL, Supabase) and native mobile experiences (SwiftUI, Vision OCR).",
       },
+      processData: [
+        {
+          step: "1",
+          icon: "arch",
+          title: "Architecture & Modeling",
+          desc: "Modular boundaries, type-safe data contracts, and scalable system schemas.",
+        },
+        {
+          step: "2",
+          icon: "code",
+          title: "AI & Rapid Engineering",
+          desc: "Clean, production-ready shipping powered by SwiftUI, TypeScript, and LLM gateways.",
+        },
+        {
+          step: "3",
+          icon: "pulse",
+          title: "Deployment & Telemetry",
+          desc: "Real-time synchronization, edge security layers, and live operational monitoring.",
+        },
+      ],
       skills: {
-        eyebrow: "Tech Stack",
+        eyebrow: "TECH STACK",
         title: "Technical Capabilities",
         subtitle:
           "Frameworks, protocols, and architectures actively applied across production builds and enterprise systems.",
       },
       contact: {
-        eyebrow: "Connect",
+        eyebrow: "CONNECT",
         title: "Let's Work Together",
         desc:
           "Available for software engineering roles, iOS or Full-Stack product development, and technical collaborations.",
@@ -397,6 +456,7 @@
           category: "ios",
           categoryLabel: "Mobile (iOS)",
           status: "Open Source",
+          featured: true,
           isLive: false,
           title: "BillSplitr — Smart Group Expense & Receipt Splitter",
           description:
@@ -411,9 +471,28 @@
           scopeLabel: "Open Source iOS",
         },
         {
+          category: "cloud-ai",
+          categoryLabel: "Cloud & AI",
+          status: "Serverless Edge",
+          featured: true,
+          isLive: true,
+          title: "Cloudflare AI Hub — Multi-Provider AI Gateway",
+          description:
+            "Personal serverless AI gateway unifying multiple LLM providers behind a single OpenAI-compatible API endpoint.",
+          highlights: [
+            "Capability-aware routing across Groq, Gemini, NVIDIA, OpenRouter, and Workers AI for vision and long-context workloads",
+            "Ghost Shield security layer returning deceptive 404 responses on unauthorized requests plus Map-Reduce transcript extraction",
+          ],
+          tech: ["Cloudflare Workers", "TypeScript", "Workers AI", "OpenAI API", "Wrangler"],
+          linkUrl: null,
+          linkLabel: null,
+          scopeLabel: "Edge AI Gateway",
+        },
+        {
           category: "ios",
           categoryLabel: "Mobile (iOS)",
           status: "Active Product • 2026",
+          featured: false,
           isLive: true,
           title: "HomeHUB — Smart Home & Shared Living Manager",
           description:
@@ -431,6 +510,7 @@
           category: "ios",
           categoryLabel: "Mobile (iOS)",
           status: "iOS Application",
+          featured: false,
           isLive: false,
           title: "TwoHomes — Modular Family Coordination Platform",
           description:
@@ -448,6 +528,7 @@
           category: "ios",
           categoryLabel: "Mobile (iOS)",
           status: "Unit Tested",
+          featured: false,
           isLive: false,
           title: "FocusOrFck — Gamified Focus & Routine Engine",
           description:
@@ -462,26 +543,10 @@
           scopeLabel: "Native iOS Project",
         },
         {
-          category: "cloud-ai",
-          categoryLabel: "Cloud & AI",
-          status: "Serverless Edge",
-          isLive: true,
-          title: "Cloudflare AI Hub — Multi-Provider AI Gateway",
-          description:
-            "Personal serverless AI gateway unifying multiple LLM providers behind a single OpenAI-compatible API endpoint.",
-          highlights: [
-            "Capability-aware routing across Groq, Gemini, NVIDIA, OpenRouter, and Workers AI for vision and long-context workloads",
-            "Ghost Shield security layer returning deceptive 404 responses on unauthorized requests plus Map-Reduce transcript extraction",
-          ],
-          tech: ["Cloudflare Workers", "TypeScript", "Workers AI", "OpenAI API", "Wrangler"],
-          linkUrl: null,
-          linkLabel: null,
-          scopeLabel: "Edge AI Gateway",
-        },
-        {
           category: "web-industrial",
           categoryLabel: "Industrial & Web",
           status: "Monorepo",
+          featured: false,
           isLive: false,
           title: "Digital Twin Lab — Data Center Infrastructure Simulator",
           description:
@@ -499,6 +564,7 @@
           category: "web-industrial",
           categoryLabel: "Industrial & Web",
           status: "Production • 2026",
+          featured: false,
           isLive: true,
           title: "B2B Barcode & Aydinli Carton Label Automation",
           description:
@@ -516,6 +582,7 @@
           category: "web-industrial",
           categoryLabel: "Industrial & Web",
           status: "Live",
+          featured: false,
           isLive: true,
           title: "GunerAV — Live Commercial Web Platform",
           description:
@@ -600,6 +667,7 @@
           items: [
             "Cloudflare Workers",
             "Multi-LLM Gateways",
+            "Vibe Coding & AI Agents",
             "PostgreSQL",
             "Relational SQL",
             "Python",
@@ -623,6 +691,12 @@
         },
       ],
     },
+  };
+
+  const PROCESS_ICONS = {
+    arch: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>',
+    code: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
   };
 
   let currentLang = "tr";
@@ -675,7 +749,8 @@
     );
 
     grid.innerHTML = filtered
-      .map((project) => {
+      .map((project, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
         const highlights = project.highlights
           .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
           .join("");
@@ -687,24 +762,50 @@
           : `<span class="project-scope">${escapeHtml(project.scopeLabel)}</span>`;
 
         return `
-          <article class="project-card">
-            <div>
-              <div class="project-top">
-                <span class="project-cat">${escapeHtml(project.categoryLabel)}</span>
-                <span class="project-status ${project.isLive ? "is-live" : ""}">${escapeHtml(project.status)}</span>
+          <div class="project-card-wrap ${project.featured ? "is-featured" : ""}">
+            <article class="project-card">
+              <div>
+                <div class="project-top">
+                  <div class="project-top-left">
+                    <span class="project-index">${num}</span>
+                    <span class="project-cat">${escapeHtml(project.categoryLabel)}</span>
+                  </div>
+                  <span class="project-status ${project.isLive ? "is-live" : ""}">${escapeHtml(project.status)}</span>
+                </div>
+                <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                <p class="project-desc">${escapeHtml(project.description)}</p>
+                <ul class="project-highlights">${highlights}</ul>
               </div>
-              <h3 class="project-title">${escapeHtml(project.title)}</h3>
-              <p class="project-desc">${escapeHtml(project.description)}</p>
-              <ul class="project-highlights">${highlights}</ul>
-            </div>
-            <div class="project-bottom">
-              <div class="tech-list">${techTags}</div>
-              <div class="project-footer-row">
-                ${actionHtml}
-                ${project.linkUrl ? `<span class="project-scope">${escapeHtml(project.scopeLabel)}</span>` : ""}
+              <div class="project-bottom">
+                <div class="tech-list">${techTags}</div>
+                <div class="project-footer-row">
+                  ${actionHtml}
+                  ${project.linkUrl ? `<span class="project-scope">${escapeHtml(project.scopeLabel)}</span>` : ""}
+                </div>
               </div>
+            </article>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderProcess(dict) {
+    const el = document.getElementById("processSteps");
+    if (!el) return;
+
+    el.innerHTML = dict.processData
+      .map((item) => {
+        const iconSvg = PROCESS_ICONS[item.icon] || PROCESS_ICONS.code;
+        return `
+          <div class="process-step">
+            <div class="process-icon-box">
+              ${iconSvg}
+              <span class="process-badge">${escapeHtml(item.step)}</span>
             </div>
-          </article>
+            <h3 class="process-title">${escapeHtml(item.title)}</h3>
+            <p class="process-desc">${escapeHtml(item.desc)}</p>
+          </div>
         `;
       })
       .join("");
@@ -801,6 +902,7 @@
     });
 
     renderProjects(dict);
+    renderProcess(dict);
     renderExperience(dict);
     renderSkills(dict);
     setupRevealAnimations();
@@ -837,8 +939,8 @@
       if (!img.complete || img.naturalWidth === 0) return;
 
       const rect = frame.getBoundingClientRect();
-      const width = Math.max(200, Math.round(rect.width || 300));
-      const height = Math.max(240, Math.round(rect.height || 352));
+      const width = Math.max(150, Math.round(rect.width || 200));
+      const height = Math.max(166, Math.round(rect.height || 222));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.round(width * dpr);
@@ -880,7 +982,85 @@
     }
   }
 
+  function setupRevealAnimations() {
+    const targets = document.querySelectorAll(
+      ".section-header, .process-step, .project-card-wrap, .exp-card, .edu-card, .highlight-box, .skill-card, .contact-card"
+    );
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    targets.forEach((el, idx) => {
+      if (!el.classList.contains("is-visible")) {
+        el.classList.add("reveal-target");
+        el.style.transitionDelay = `${Math.min((idx % 4) * 60, 180)}ms`;
+        observer.observe(el);
+      }
+    });
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      if (card.dataset.glowBound) return;
+      card.dataset.glowBound = "1";
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  function setupStatCountUp() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    document.querySelectorAll("[data-count-target]").forEach((el) => {
+      const target = Number(el.getAttribute("data-count-target"));
+      const suffix = el.getAttribute("data-count-suffix") || "";
+      if (!Number.isFinite(target) || target <= 0) return;
+
+      const start = Math.max(0, Math.floor(target * 0.25));
+      const duration = 650;
+      const startTime = performance.now();
+
+      const tick = (now) => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(start + (target - start) * eased);
+        el.textContent = `${value}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(tick);
+        }
+      };
+
+      window.requestAnimationFrame(tick);
+    });
+  }
+
   function setupInteractions() {
+    const header = document.querySelector(".site-header");
+    if (header) {
+      const updateHeaderScroll = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+      };
+      updateHeaderScroll();
+      window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+    }
+
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const chosen = btn.getAttribute("data-lang-btn");
@@ -950,48 +1130,8 @@
     }
   }
 
-  function setupRevealAnimations() {
-    const targets = document.querySelectorAll(
-      ".section-header, .project-card, .exp-card, .edu-card, .highlight-box, .skill-card, .contact-card"
-    );
-
-    if (!("IntersectionObserver" in window)) {
-      targets.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-
-    targets.forEach((el, idx) => {
-      if (!el.classList.contains("is-visible")) {
-        el.classList.add("reveal-target");
-        el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
-        observer.observe(el);
-      }
-    });
-
-    document.querySelectorAll(".project-card").forEach((card) => {
-      if (card.dataset.glowBound) return;
-      card.dataset.glowBound = "1";
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      });
-    });
-  }
-
   applyLanguage(detectInitialLang(), false);
   setupProtectedAvatar();
+  setupStatCountUp();
   setupInteractions();
 })();
