@@ -48,6 +48,7 @@
         title: "Öne Çıkan Projeler",
         subtitle:
           "Üretime alınmış iOS uygulamaları, bulut tabanlı yapay zeka ağ geçitleri ve gerçek protokollerle çalışan endüstriyel sistemler.",
+        featuredBadge: "Öne Çıkan",
       },
       filters: {
         all: "Tümü",
@@ -393,6 +394,7 @@
         title: "Featured Projects",
         subtitle:
           "Production iOS applications, serverless multi-provider AI gateways, and real-protocol industrial monitoring systems.",
+        featuredBadge: "Featured",
       },
       filters: {
         all: "All",
@@ -752,17 +754,30 @@
       .map((project, idx) => {
         const num = String(idx + 1).padStart(2, "0");
         const highlights = project.highlights
-          .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
+          .map(
+            (bullet) =>
+              `<li><span class="check-mark" aria-hidden="true">✓</span><span>${escapeHtml(bullet)}</span></li>`
+          )
           .join("");
         const techTags = project.tech
           .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
           .join("");
-        const actionHtml = project.linkUrl
-          ? `<a href="${escapeHtml(project.linkUrl)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHtml(project.linkLabel)}</a>`
-          : `<span class="project-scope">${escapeHtml(project.scopeLabel)}</span>`;
+
+        let actionHtml = "";
+        if (project.linkUrl) {
+          const btnClass = project.featured ? "card-cta-primary" : "card-cta-outline";
+          actionHtml = `<a href="${escapeHtml(project.linkUrl)}" target="_blank" rel="noopener noreferrer" class="card-cta-btn ${btnClass}">${escapeHtml(project.linkLabel)}</a>`;
+        } else {
+          actionHtml = `<div class="card-cta-btn card-cta-muted">${escapeHtml(project.scopeLabel)}</div>`;
+        }
+
+        const badgeHtml = project.featured
+          ? `<span class="featured-pill">${escapeHtml(dict.projects.featuredBadge)}</span>`
+          : "";
 
         return `
           <div class="project-card-wrap ${project.featured ? "is-featured" : ""}">
+            ${badgeHtml}
             <article class="project-card">
               <div>
                 <div class="project-top">
@@ -778,10 +793,7 @@
               </div>
               <div class="project-bottom">
                 <div class="tech-list">${techTags}</div>
-                <div class="project-footer-row">
-                  ${actionHtml}
-                  ${project.linkUrl ? `<span class="project-scope">${escapeHtml(project.scopeLabel)}</span>` : ""}
-                </div>
+                ${actionHtml}
               </div>
             </article>
           </div>
@@ -1138,8 +1150,33 @@
     }
   }
 
+  function setupMotionEffects() {
+    const ctaBtn = document.getElementById("primaryCtaBtn");
+    if (ctaBtn) {
+      let angle = 145;
+      let lastTime = performance.now();
+      const spin = (now) => {
+        const dt = Math.min(50, now - lastTime);
+        lastTime = now;
+        angle = (angle + dt * 0.11) % 360;
+        ctaBtn.style.setProperty("--gradient-angle", `${angle.toFixed(1)}deg`);
+        window.requestAnimationFrame(spin);
+      };
+      window.requestAnimationFrame(spin);
+    }
+
+    const track = document.getElementById("marqueeTrack");
+    const source = document.getElementById("marqueeSource");
+    if (track && source && track.children.length === 1) {
+      const clone = source.cloneNode(true);
+      clone.removeAttribute("id");
+      track.appendChild(clone);
+    }
+  }
+
   applyLanguage(detectInitialLang(), false);
   setupProtectedAvatar();
   setupStatCountUp();
+  setupMotionEffects();
   setupInteractions();
 })();
