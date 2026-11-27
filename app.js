@@ -32,7 +32,7 @@
         metaEduLabel: "Eğitim",
         metaEduValue: "Bilgisayar Müh. • 3.15 / 4.00",
         metaFocusLabel: "Odak",
-        metaFocusValue: "iOS • Web • Cloud AI • DCIM",
+        metaFocusValue: "iOS • Web • AI (Vibe Coding, LLM Ağ Geçitleri, AI Ajanları, Vision OCR)",
         ctaProjects: "Projeleri İncele",
         ctaContact: "İletişime Geç",
         cardRole: "Yazılım & Sistem Mühendisi",
@@ -343,7 +343,7 @@
         metaEduLabel: "Education",
         metaEduValue: "B.Sc. Comp. Eng. • 3.15 / 4.00",
         metaFocusLabel: "Focus",
-        metaFocusValue: "iOS • Web • Cloud AI • DCIM",
+        metaFocusValue: "iOS • Web • AI (Vibe Coding, LLM Gateways, AI Agents, Vision OCR)",
         ctaProjects: "Explore Projects",
         ctaContact: "Get in Touch",
         cardRole: "Software & Systems Engineer",
@@ -803,6 +803,7 @@
     renderProjects(dict);
     renderExperience(dict);
     renderSkills(dict);
+    setupRevealAnimations();
 
     if (persist) {
       try {
@@ -902,6 +903,7 @@
           el.classList.toggle("is-active", el === btn);
         });
         renderProjects(I18N[currentLang]);
+        setupRevealAnimations();
       });
     }
 
@@ -946,6 +948,47 @@
         }, 1800);
       });
     }
+  }
+
+  function setupRevealAnimations() {
+    const targets = document.querySelectorAll(
+      ".section-header, .project-card, .exp-card, .edu-card, .highlight-box, .skill-card, .contact-card"
+    );
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    targets.forEach((el, idx) => {
+      if (!el.classList.contains("is-visible")) {
+        el.classList.add("reveal-target");
+        el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
+        observer.observe(el);
+      }
+    });
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      if (card.dataset.glowBound) return;
+      card.dataset.glowBound = "1";
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
   }
 
   applyLanguage(detectInitialLang(), false);

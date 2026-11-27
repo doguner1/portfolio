@@ -247,8 +247,8 @@ button {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.78fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(200px, 0.55fr);
+  gap: 44px;
   align-items: center;
 }
 
@@ -271,6 +271,21 @@ button {
   border-radius: 50%;
   background: #e4e4e7;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+  animation: pulseDot 2.8s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.84);
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+  }
 }
 
 .hero-title {
@@ -304,9 +319,13 @@ button {
 
 .hero-meta {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 28px;
+}
+
+.meta-chip-wide {
+  grid-column: 1 / -1;
 }
 
 .meta-chip {
@@ -404,18 +423,29 @@ button {
 
 .profile-card {
   width: 100%;
-  max-width: 330px;
-  padding: 14px;
+  max-width: 224px;
+  padding: 11px;
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, #16161b 0%, #0f0f12 100%);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55);
+  animation: heroFloat 6.5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .avatar-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.7;
+  aspect-ratio: 4 / 4.45;
   border-radius: 13px;
   overflow: hidden;
   background: #141418;
@@ -573,6 +603,8 @@ button {
 }
 
 .project-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -580,13 +612,28 @@ button {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border);
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.06), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
 .project-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--border-strong);
   background: var(--bg-card-hover);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.project-card:hover::before {
+  opacity: 1;
 }
 
 .project-top {
@@ -724,6 +771,63 @@ button {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+}
+
+.exp-card:hover,
+.edu-card:hover,
+.highlight-box:hover,
+.skill-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+/* Scroll Reveal & Hero Entrance */
+.reveal-target {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-target.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-stagger > * {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.hero-stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-stagger > *:nth-child(3) { animation-delay: 0.13s; }
+.hero-stagger > *:nth-child(4) { animation-delay: 0.18s; }
+.hero-stagger > *:nth-child(5) { animation-delay: 0.23s; }
+.hero-stagger > *:nth-child(6) { animation-delay: 0.28s; }
+.hero-stagger > *:nth-child(7) { animation-delay: 0.33s; }
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-card,
+  .status-dot,
+  .hero-stagger > * {
+    animation: none !important;
+  }
+  .reveal-target {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .exp-head {
@@ -818,6 +922,7 @@ button {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
 }
 
 .skill-title {
@@ -965,7 +1070,7 @@ button {
   }
 
   .profile-card {
-    max-width: 260px;
+    max-width: 196px;
   }
 
   .exp-layout,
@@ -1026,7 +1131,7 @@ button {
   }
 
   .profile-card {
-    max-width: 240px;
+    max-width: 176px;
   }
 
   .hero-cta .btn {
