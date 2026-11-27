@@ -1102,6 +1102,14 @@
           mobileNav.hidden = true;
         });
       });
+
+      const desktopMq = window.matchMedia("(min-width: 769px)");
+      desktopMq.addEventListener("change", (evt) => {
+        if (evt.matches) {
+          menuToggle.setAttribute("aria-expanded", "false");
+          mobileNav.hidden = true;
+        }
+      });
     }
 
     const copyBtn = document.getElementById("copyEmailBtn");
