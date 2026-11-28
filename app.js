@@ -186,12 +186,12 @@
           status: "Birim Testli",
           featured: false,
           isLive: false,
-          title: "FocusOrFck — Oyunlaştırılmış Odaklanma ve Rutin Motoru",
+          title: "FocusOrFcs — Oyunlaştırılmış Odaklanma ve Rutin Motoru",
           description:
             "Kural tabanlı planlama motoru, seri takibi ve yapay zeka koç akışlarıyla üretkenlik sağlayan iOS uygulaması.",
           highlights: [
             "PlanMotoru, Kalıcı Saklama ve Bildirim Planlayıcı katmanlarıyla ayrıştırılmış MVVM yapısı",
-            "Özel tema bileşenleri, seri kutlama animasyonları ve FocusOrFckTests birim test paketi",
+            "Özel tema bileşenleri, seri kutlama animasyonları ve FocusOrFcsTests birim test paketi",
           ],
           tech: ["Swift", "SwiftUI", "MVVM", "XCTest", "Oyunlaştırma"],
           linkUrl: null,
@@ -532,12 +532,12 @@
           status: "Unit Tested",
           featured: false,
           isLive: false,
-          title: "FocusOrFck — Gamified Focus & Routine Engine",
+          title: "FocusOrFcs — Gamified Focus & Routine Engine",
           description:
             "Productivity iOS app driven by a rule-based planning engine, streak mechanics, and AI coaching workflows.",
           highlights: [
             "Cleanly decoupled MVVM architecture with dedicated planning engine, persistence, and notification scheduler layers",
-            "Custom theme tokens, streak celebration animations, and XCTest suite (FocusOrFckTests)",
+            "Custom theme tokens, streak celebration animations, and XCTest suite (FocusOrFcsTests)",
           ],
           tech: ["Swift", "SwiftUI", "MVVM", "XCTest", "Gamification"],
           linkUrl: null,
